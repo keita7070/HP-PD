@@ -13,6 +13,8 @@ func main() {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
 	})
+	mux.HandleFunc("GET /api/teachers", listTeachers)
+	mux.HandleFunc("GET /api/teachers/{id}", getTeacher)
 
 	log.Println("http://localhost:8080 で起動")
 	log.Fatal(http.ListenAndServe("localhost:8080", mux))
