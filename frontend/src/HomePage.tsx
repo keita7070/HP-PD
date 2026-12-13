@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Teacher } from './types'
+import {Link} from 'react-router'
 
 function HomePage() {
   const [teachers, setTeachers] = useState<Teacher[]>([])
@@ -22,7 +23,9 @@ function HomePage() {
       <ul>
         {teachers.map((teacher) => (
           <li key={teacher.id}>
-            <h2>{teacher.name}</h2>
+             <h2>
+              <Link to={`/teachers/${teacher.id}`}>{teacher.name}</Link>
+             </h2>
             <p>{teacher.position}</p>
             <p>{teacher.labName}</p>
           </li>
