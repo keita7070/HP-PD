@@ -7,6 +7,9 @@ import (
 )
 
 func main() {
+	if err := openDB(); err != nil {
+		log.Fatal(err)
+	}
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
