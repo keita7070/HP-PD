@@ -18,12 +18,32 @@ var teachers = []Teacher{
 	{ID: 2, Name: "佐藤 花子", Position: "准教授", LabName: "佐藤研究室"},
 }
 
-// wで返事を書き込む先を指定し、rが届いたリクエスト（URLなどの情報が入っている）
+func findTeachers() ([]Teacher, error) {
+	rows, err := db.Query("SELECT id, name, position, lab_name FROM teachers ORDER BY id") // ① 表の名前
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	result := []Teacher{}
+	for rows.Next() {
+		var t Teacher
+		if err := rows.Scan(&t.ID, &t.Name, &t.Position, &t.LabName); err != nil { // ② 研究室名
+			return nil, err
+		}
+		result = append(result, t)
+	}
+	return result, rows.Err()
+}
+
 func listTeachers(w http.ResponseWriter, r *http.Request) {
-	//データの種類を伝える、下のコード場合は、JSONであることを教える
+	list, err := findTeachers()
+	if err != nil {
+		http.Error(w, "データを取得できませんでした", http.StatusInternalServerError)
+		return
+	}
 	w.Header().Set("Content-Type", "application/json")
-	//JSONに変えて送る
-	json.NewEncoder(w).Encode(teachers)
+	json.NewEncoder(w).Encode(list)
 }
 
 func getTeacher(w http.ResponseWriter, r *http.Request) {
